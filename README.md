@@ -1,15 +1,73 @@
-Principal Component Analysis (PCA) is a fundamental technique for dimensionality
-reduction, data representation, and compression. In this project, PCA
-is studied not only as a linear algebra method, but as a constrained optimisation
-problem in which one seeks the direction that maximizes variance under a unit-norm
-constraint. This formulation leads directly to the eigenvalue equation
-for the covariance matrix, showing that principal components are eigenvectors and that
-the first principal component corresponds to the largest eigenvalue.
-The present part of the report develops the mathematical and algorithmic foundation
-of the project. First, PCA is formulated as a constrained
-optimisation problem. Then the Lagrangian method is used to derive
-the eigenvector equation. Finally, the dominant eigenvector is computed
-numerically using the power iteration algorithm implemented from scratch and
-validated against NumPy’s eigendecomposition. These results establish
-the theoretical and computational basis for the later experimental sections of the
-project.
+# Principal Component Analysis as a Constrained Optimization Problem
+
+A mathematical and computational investigation of PCA, from the variance-maximization problem to numerical eigensolvers, dimensionality reduction, image reconstruction and nonlinear extensions.
+
+## Objectives
+
+- Derive PCA using Lagrange multipliers and the unit-norm constraint.
+- Implement power iteration from scratch and compare it with NumPy's symmetric eigensolver.
+- Explore the trade-off between dimensionality and reconstruction quality using the Olivetti Faces dataset.
+- Compare linear PCA and RBF-kernel PCA on nonlinear circular data.
+
+## Mathematical foundation
+
+For centered data with covariance matrix Σ, the first principal direction solves:
+
+$$
+\max_{\mathbf{w}} \; \mathbf{w}^{\mathsf T}\Sigma\mathbf{w}
+\quad \text{subject to} \quad \mathbf{w}^{\mathsf T}\mathbf{w}=1.
+$$
+
+The first-order stationarity condition gives the eigenvalue equation:
+
+$$
+\Sigma\mathbf{w}=\lambda\mathbf{w}.
+$$
+
+The maximum is the largest eigenvalue of the covariance matrix. Under the usual spectral-gap and initialization conditions, power iteration approximates the leading eigenvector by repeated matrix-vector multiplication and normalization.
+
+Read the [Lagrangian derivation (PDF)](Lagrangian_Proof.pdf).
+
+## Experiments
+
+| Notebook | Method |
+| --- | --- |
+| [Power iteration](notebooks/power_iteration.ipynb) | Custom implementation, convergence analysis and validation against NumPy |
+| [Face compression](notebooks/face_compressor.ipynb) | PCA, eigenfaces, explained variance and reconstructions at 5–50 components |
+| [Kernel PCA](notebooks/Kernel_PCA.ipynb) | Comparison of linear PCA and an RBF-kernel projection on synthetic concentric circles |
+
+### Selected recorded results
+
+| Experiment | Result |
+| --- | --- |
+| Symmetric 2 × 2 test matrix | Leading eigenvalue ≈ 4.618034; 42 iterations |
+| Synthetic covariance matrix | Leading eigenvalue ≈ 1.284028; 10 iterations |
+| Eigenvector comparison | Absolute cosine similarity ≈ 1.0 in both examples |
+| Olivetti Faces | 400 grayscale images, 4,096 input features |
+| Compression to 50 components | Approximately 87.33% of variance explained in the recorded experiment |
+
+![Power iteration convergence on the covariance matrix](figures/power_iteration_convergence.png)
+
+![Cumulative explained variance for Olivetti Faces](figures/face_explained_variance.png)
+
+![Original circular data compared with linear and kernel PCA](figures/kernel_pca_comparison.png)
+
+## Reproduce
+
+Requires Python 3 and the packages in `requirements.txt`.
+
+```bash
+git clone https://github.com/petatevik/Principal-Component-Analysis-as-a-Constrained-Optimization-Problem.git
+cd Principal-Component-Analysis-as-a-Constrained-Optimization-Problem
+python -m pip install -r requirements.txt
+jupyter notebook
+```
+
+Open any notebook in the `notebooks/` directory and run its cells in sequence. The face-compression experiment downloads Olivetti Faces through scikit-learn on the first run. The power-iteration and circular-data examples use synthetic data. Recorded outputs and plots were extracted from the original notebooks rather than regenerated for this README.
+
+## Original project materials
+
+- [Mathematical proof](Lagrangian_Proof.pdf)
+- [Original project archive](PCA%20as%20a%20Constrained%20Optimisation%20Problem.zip), including the original notebooks with outputs, final report and presentation.
+
+The notebooks above preserve the original code and explanatory cells, with output cells cleared for easier review. See the original report and slides for project context and contributor credits.
