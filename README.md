@@ -1,3 +1,7 @@
+![Principal Component Analysis — Constrained Optimization and Dimensionality Reduction](figures/project_cover.png)
+
+*The cover illustration is conceptual; the recorded Olivetti Faces experiment results and original plots appear below.*
+
 # Principal Component Analysis as a Constrained Optimization Problem
 
 A mathematical and computational investigation of PCA, from the variance-maximization problem to numerical eigensolvers, dimensionality reduction, image reconstruction and nonlinear extensions.
