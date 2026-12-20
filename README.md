@@ -1,19 +1,23 @@
 ![Principal Component Analysis — Constrained Optimization and Dimensionality Reduction](figures/project_cover.png)
 
-*The cover illustration is conceptual; the recorded Olivetti Faces experiment results and original plots appear below.*
-
 # Principal Component Analysis as a Constrained Optimization Problem
 
 A mathematical and computational investigation of PCA, from the variance-maximization problem to numerical eigensolvers, dimensionality reduction, image reconstruction and nonlinear extensions.
 
-## Objectives
+**Technology stack:** Python · NumPy · scikit-learn · Jupyter Notebook
+
+*The cover illustration is conceptual; the recorded Olivetti Faces experiment results and original plots appear below.*
+
+## Overview
 
 - Derive PCA using Lagrange multipliers and the unit-norm constraint.
 - Implement power iteration from scratch and compare it with NumPy's symmetric eigensolver.
 - Explore the trade-off between dimensionality and reconstruction quality using the Olivetti Faces dataset.
 - Compare linear PCA and RBF-kernel PCA on nonlinear circular data.
 
-## Mathematical foundation
+## Approach
+
+### Mathematical foundation
 
 For centered data with covariance matrix Σ, the first principal direction solves:
 
@@ -32,7 +36,7 @@ The maximum is the largest eigenvalue of the covariance matrix. Under the usual 
 
 Read the [Lagrangian derivation (PDF)](Lagrangian_Proof.pdf).
 
-## Experiments
+### Experiments
 
 | Notebook | Method |
 | --- | --- |
@@ -40,7 +44,7 @@ Read the [Lagrangian derivation (PDF)](Lagrangian_Proof.pdf).
 | [Face compression](notebooks/face_compressor.ipynb) | PCA, eigenfaces, explained variance and reconstructions at 5–50 components |
 | [Kernel PCA](notebooks/Kernel_PCA.ipynb) | Comparison of linear PCA and an RBF-kernel projection on synthetic concentric circles |
 
-### Selected recorded results
+## Results
 
 | Experiment | Result |
 | --- | --- |
@@ -56,7 +60,7 @@ Read the [Lagrangian derivation (PDF)](Lagrangian_Proof.pdf).
 
 ![Original circular data compared with linear and kernel PCA](figures/kernel_pca_comparison.png)
 
-## Reproduce
+## Getting started
 
 Requires Python 3 and the packages in `requirements.txt`.
 
@@ -69,9 +73,11 @@ jupyter notebook
 
 Open any notebook in the `notebooks/` directory and run its cells in sequence. The face-compression experiment downloads Olivetti Faces through scikit-learn on the first run. The power-iteration and circular-data examples use synthetic data. Recorded outputs and plots were extracted from the original notebooks rather than regenerated for this README.
 
-## Original project materials
+## Repository contents
 
 - [Mathematical proof](Lagrangian_Proof.pdf)
 - [Original project archive](PCA%20as%20a%20Constrained%20Optimisation%20Problem.zip), including the original notebooks with outputs, final report and presentation.
+
+## Notes
 
 The notebooks above preserve the original code and explanatory cells, with output cells cleared for easier review. See the original report and slides for project context and contributor credits.
